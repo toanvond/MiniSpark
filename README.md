@@ -108,17 +108,37 @@ The file-backed RDD creates one partition per input file. The `map` operation de
 
 ## Getting Started
 
-The repository contains the core implementation rather than the original course distribution.
-
 ### Prerequisites
 
 - Linux
-- C compiler (e.g., GCC)
+- GCC or a compatible C compiler
 - POSIX threads (pthreads)
+- GNU Make
 
-To integrate MiniSpark into an application, include `minispark.h` and compile the application together with `solution/minispark.c`, linking pthreads and any required support code. The example above illustrates the public API.
+### Build
 
-The original application suite, helper library, Makefile, and test suite are not included in this repository. Building and running the example may require restoring those dependencies or providing equivalent support code.
+From the repository root:
+
+```bash
+make
+```
+
+The original Makefile builds the example applications and places the executables in `bin/`.
+
+### Run an Example
+
+```bash
+./bin/linecount input1.txt input2.txt
+```
+
+### Run Tests
+
+```bash
+cd tests
+./run-tests.sh
+```
+
+Use `./run-tests.sh -h` for available test options. Runtime task metrics are written to `metrics.log`.
 
 ## Repository Structure
 
@@ -127,8 +147,18 @@ The original application suite, helper library, Makefile, and test suite are not
 ├── solution/
 │   ├── minispark.c         # Execution engine and runtime implementation
 │   └── minispark.h         # Public API and data structures
+├── lib/
+│   ├── lib.c               # Application helper functions
+│   └── lib.h               # Helper function declarations
+├── applications/           # Example data processing programs
+├── tests/                  # Test suite and test runner
+├── Makefile                # Build configuration
 └── README.md
 ```
+
+## Implementation Focus
+
+The core implementation is located in `solution/minispark.c`. The project focuses on partition materialization, transformation execution, dependency-aware scheduling, thread synchronization, runtime metrics, and resource management. The original scaffold supplies the public API, RDD constructors, helper library, example applications, and tests.
 
 ## Technical Scope
 
